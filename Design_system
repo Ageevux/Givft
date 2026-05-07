@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GIVFT-Inspired Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Surfaces (Warm theme — primary) ─────────────────────── */
+    --cream-50:  #FBF8F1;   /* page background */
+    --cream-100: #F5F0E4;   /* card background */
+    --cream-200: #EDE5D2;   /* subtle divider / muted card */
+    --cream-300: #DCD2BC;   /* borders, search field */
+
+    /* ── Ink ─────────────────────────────────────────────────── */
+    --ink-900: #0E0E0C;     /* primary text, dark cards */
+    --ink-800: #1A1A17;     /* charcoal cards, footer */
+    --ink-700: #2B2B27;
+    --ink-500: #5C5A52;     /* secondary text */
+    --ink-400: #8A8780;     /* tertiary text, captions */
+    --ink-300: #B8B4A8;
+
+    /* ── Accent — signature lime ─────────────────────────────── */
+    --lime-400: #C8FF3D;    /* primary CTA, brand accent */
+    --lime-500: #B8F520;
+    --lime-600: #A0DC10;
+
+    /* ── Confetti palette (gift reveal, illustrations) ───────── */
+    --confetti-pink:   #FF3D8B;
+    --confetti-orange: #FF7A1A;
+    --confetti-yellow: #FFD93D;
+    --confetti-cyan:   #3DDDFF;
+    --confetti-violet: #8B3DFF;
+    --confetti-magenta:#E63DFF;
+
+    /* ── Status ──────────────────────────────────────────────── */
+    --success: #6BBF59;
+    --warning: #F4A12A;
+    --danger:  #E5484D;
+
+    /* ── Type ────────────────────────────────────────────────── */
+    --display: 'Archivo', 'Helvetica Neue', sans-serif;
+    --body:    'Inter', system-ui, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+
+    /* ── Radius ──────────────────────────────────────────────── */
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+    --r-pill: 999px;
+
+    /* ── Shadow ──────────────────────────────────────────────── */
+    --shadow-sm: 0 1px 2px rgba(14,14,12,0.04);
+    --shadow-md: 0 6px 20px rgba(14,14,12,0.06);
+    --shadow-lg: 0 16px 48px rgba(14,14,12,0.10);
+
+    /* ── Spacing (8pt grid) ──────────────────────────────────── */
+    --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+    --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+    --s-12: 48px; --s-16: 64px; --s-20: 80px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream-50);
+    color: var(--ink-900);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding: var(--s-12) var(--s-8);
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* ── Hero header ─────────────────────────────────────────── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--s-8);
+    padding-bottom: var(--s-10);
+    border-bottom: 1px solid var(--cream-300);
+    margin-bottom: var(--s-12);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .hero h1 .accent {
+    color: var(--ink-900);
+    background: var(--lime-400);
+    padding: 0 0.15em;
+    display: inline-block;
+    transform: translateY(-0.05em);
+  }
+  .hero p {
+    font-size: 14px;
+    color: var(--ink-500);
+    text-align: right;
+    max-width: 280px;
+    line-height: 1.5;
+  }
+  .hero .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    margin-bottom: var(--s-2);
+  }
+
+  /* ── Section ─────────────────────────────────────────────── */
+  section { margin-bottom: var(--s-16); }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--s-6);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--cream-300);
+  }
+  .sec-head h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .sec-head .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-400);
+    text-transform: uppercase;
+  }
+
+  /* ── Color tokens ────────────────────────────────────────── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: var(--s-3);
+  }
+  .swatch {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--cream-300);
+  }
+  .swatch .chip {
+    height: 110px;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--s-3);
+  }
+  .swatch .chip .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.85);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--ink-900);
+  }
+  .swatch.dark .chip .label { background: rgba(0,0,0,0.6); color: #fff; }
+  .swatch .meta {
+    padding: var(--s-3);
+    border-top: 1px solid var(--cream-200);
+  }
+  .swatch .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .swatch .hex {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-500);
+    margin-top: 2px;
+  }
+
+  /* ── Typography ──────────────────────────────────────────── */
+  .type-stack { display: grid; gap: var(--s-6); }
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--s-8);
+    align-items: baseline;
+    padding: var(--s-5) 0;
+    border-bottom: 1px dashed var(--cream-300);
+  }
+  .type-row .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-500);
+    line-height: 1.6;
+  }
+  .type-row .meta strong {
+    display: block;
+    color: var(--ink-900);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .display-xl { font-family: var(--display); font-weight: 900; font-size: 88px; line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+  .display-lg { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+  .display-md { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+  .h-1 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+  .body-lg { font-family: var(--body); font-weight: 400; font-size: 17px; line-height: 1.5; }
+  .body-md { font-family: var(--body); font-weight: 400; font-size: 15px; line-height: 1.55; }
+  .body-sm { font-family: var(--body); font-weight: 400; font-size: 13px; line-height: 1.5; color: var(--ink-500); }
+  .label  { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-400); }
+
+  /* ── Components grid ─────────────────────────────────────── */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5);
+  }
+  .comp-card {
+    background: var(--cream-100);
+    border-radius: var(--r-lg);
+    padding: var(--s-6);
+    border: 1px solid var(--cream-300);
+  }
+  .comp-card.dark { background: var(--ink-900); color: #fff; border-color: var(--ink-800); }
+  .comp-card h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+    margin-bottom: var(--s-4);
+  }
+  .comp-card.dark h3 { color: var(--ink-300); }
+  .comp-card .demo { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border-radius: var(--r-pill);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--lime-400); color: var(--ink-900); }
+  .btn-primary:hover { background: var(--lime-500); }
+  .btn-dark { background: var(--ink-900); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink-900); border: 1px solid var(--ink-900); }
+  .btn-icon-r::after { content: '→'; font-size: 16px; }
+  .btn-block { display: flex; justify-content: space-between; width: 100%; padding: 16px 22px; }
+
+  /* ── Pills / chips ───────────────────────────────────────── */
+  .pill {
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--ink-900);
+    border: 1px solid var(--cream-300);
+    cursor: pointer;
+  }
+  .pill.active { background: var(--ink-900); color: #fff; border-color: var(--ink-900); }
+  .pill.lime { background: var(--lime-400); border-color: var(--lime-400); }
+
+  /* ── Card variants ───────────────────────────────────────── */
+  .ui-card {
+    background: var(--cream-100);
+    border-radius: var(--r-lg);
+    padding: var(--s-5);
+    border: 1px solid var(--cream-300);
+  }
+  .ui-card.dark { background: var(--ink-900); color: #fff; border-color: var(--ink-800); }
+
+  /* ── Input ───────────────────────────────────────────────── */
+  .field {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    background: var(--cream-50);
+    border: 1px solid var(--cream-300);
+    border-radius: var(--r-pill);
+    padding: 12px 18px;
+    font-size: 14px;
+    color: var(--ink-500);
+    width: 100%;
+  }
+  .field .ico { width: 16px; height: 16px; opacity: 0.55; }
+
+  /* ── Avatar ──────────────────────────────────────────────── */
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cream-200), var(--cream-300));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--ink-700);
+    font-size: 14px;
+    border: 2px solid var(--cream-50);
+  }
+  .avatar-stack { display: flex; }
+  .avatar-stack .avatar + .avatar { margin-left: -10px; }
+
+  /* ── List row ────────────────────────────────────────────── */
+  .list-row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: var(--s-3);
+    align-items: center;
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--cream-200);
+  }
+  .list-row:last-child { border: none; }
+  .list-row .name { font-weight: 600; font-size: 14px; }
+  .list-row .sub  { font-size: 12px; color: var(--ink-400); margin-top: 2px; }
+  .list-row .amount { font-family: var(--display); font-weight: 700; font-size: 16px; }
+
+  /* ── Spacing & radius visualizers ────────────────────────── */
+  .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+  .spec-tile {
+    background: var(--cream-100);
+    border: 1px solid var(--cream-300);
+    border-radius: var(--r-md);
+    padding: var(--s-4);
+    text-align: center;
+  }
+  .spec-tile .box {
+    background: var(--ink-900);
+    margin: 0 auto var(--s-3);
+  }
+  .spec-tile .label { color: var(--ink-500); }
+  .spec-tile .val   { font-family: var(--mono); font-size: 12px; color: var(--ink-900); margin-top: 2px; }
+
+  /* ── Liquid Glass tab bar (iOS 26) ───────────────────────── */
+  /* The wallpaper sits beneath the glass and is what makes the
+     translucency read. We use a vivid GIVFT-flavored composition. */
+  .glass-stage {
+    position: relative;
+    border-radius: 44px;
+    overflow: hidden;
+    aspect-ratio: 9 / 19.5;
+    max-width: 320px;
+    margin: 0 auto;
+    box-shadow:
+      0 30px 80px -20px rgba(14,14,12,0.45),
+      0 0 0 8px var(--ink-900),
+      0 0 0 9px rgba(255,255,255,0.08);
+  }
+  .glass-stage.warm-bg {
+    background:
+      radial-gradient(120% 80% at 20% 0%,  #FF7A1A 0%, transparent 55%),
+      radial-gradient(100% 70% at 90% 30%, #FF3D8B 0%, transparent 50%),
+      radial-gradient(140% 90% at 30% 95%, #8B3DFF 0%, transparent 60%),
+      radial-gradient(80% 60% at 80% 100%, #C8FF3D 0%, transparent 45%),
+      #1A1A17;
+  }
+  .glass-stage.cream-bg {
+    background:
+      radial-gradient(80% 60% at 15% 10%, #FFD93D 0%, transparent 55%),
+      radial-gradient(70% 50% at 85% 35%, #FF3D8B 0%, transparent 50%),
+      radial-gradient(100% 70% at 50% 100%, #3DDDFF 0%, transparent 55%),
+      #F5F0E4;
+  }
+
+  /* Status bar mock */
+  .glass-stage .status {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: 14px 28px 0;
+    display: flex; justify-content: space-between;
+    color: #fff;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 5;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  .glass-stage.cream-bg .status { color: var(--ink-900); text-shadow: none; }
+
+  /* Page content peeking through the glass */
+  .glass-stage .page-peek {
+    position: absolute;
+    inset: 60px 24px 140px;
+    color: #fff;
+    font-family: var(--display);
+  }
+  .glass-stage.cream-bg .page-peek { color: var(--ink-900); }
+  .glass-stage .page-peek .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .glass-stage .page-peek h3 {
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .glass-stage .page-peek .pill-tags {
+    display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .glass-stage .page-peek .pill-tags span {
+    font-family: var(--body);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .glass-stage.cream-bg .page-peek .pill-tags span {
+    background: rgba(14,14,12,0.08);
+    border-color: rgba(14,14,12,0.12);
+  }
+
+  /* THE GLASS — capsule tab bar */
+  .liquid-tabs {
+    position: absolute;
+    bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 999px;
+    z-index: 10;
+    /* The translucent material itself */
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    /* Refractive edge — a subtle inner highlight on the top edge
+       and an inner shadow on the bottom, mimicking how light bends
+       through a meniscus of clear material */
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.45),
+      inset 0 -1px 0 rgba(255,255,255,0.10),
+      inset 0 0 0 0.5px rgba(255,255,255,0.20),
+      0 8px 24px rgba(14,14,12,0.20),
+      0 16px 40px rgba(14,14,12,0.15);
+    /* Fine outer hairline */
+    border: 0.5px solid rgba(255,255,255,0.35);
+  }
+  /* Cream background → tint the glass darker so it stays legible */
+  .glass-stage.cream-bg .liquid-tabs {
+    background: rgba(14,14,12,0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      inset 0 -1px 0 rgba(0,0,0,0.10),
+      inset 0 0 0 0.5px rgba(255,255,255,0.10),
+      0 8px 24px rgba(14,14,12,0.20),
+      0 16px 40px rgba(14,14,12,0.15);
+    border-color: rgba(255,255,255,0.20);
+  }
+
+  /* Specular highlight — the moving sheen across the top.
+     This is the signature "liquid" cue. */
+  .liquid-tabs::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    border-radius: 999px 999px 0 0;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.35) 0%,
+      rgba(255,255,255,0.05) 60%,
+      transparent 100%);
+    pointer-events: none;
+  }
+
+  .liquid-tabs .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    color: rgba(255,255,255,0.78);
+    font-family: var(--body);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    position: relative;
+    transition: color .25s ease;
+  }
+  .glass-stage.cream-bg .liquid-tabs .tab { color: rgba(251,248,241,0.82); }
+
+  .liquid-tabs .tab svg { width: 22px; height: 22px; stroke-width: 1.8; }
+
+  /* Active state — solid lime puck inside the glass */
+  .liquid-tabs .tab.active {
+    background: var(--lime-400);
+    color: var(--ink-900);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.6),
+      inset 0 -1px 0 rgba(0,0,0,0.08),
+      0 4px 12px rgba(200,255,61,0.35);
+  }
+  .liquid-tabs .tab.active svg { stroke-width: 2.2; }
+
+  /* Floating action variant — the "Send" button breaks the bar */
+  .liquid-tabs .tab.float {
+    width: 64px; height: 64px;
+    margin: -16px 0;
+    background: var(--ink-900);
+    color: var(--lime-400);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      0 6px 18px rgba(14,14,12,0.45);
+  }
+  .liquid-tabs .tab.float svg { width: 26px; height: 26px; }
+
+  /* Stage variations row */
+  .glass-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-8);
+    margin-top: var(--s-6);
+  }
+  .glass-row .caption {
+    text-align: center;
+    margin-top: var(--s-4);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+  }
+
+  /* Anatomy callouts */
+  .anatomy {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .anatomy-card {
+    background: var(--cream-100);
+    border: 1px solid var(--cream-300);
+    border-radius: var(--r-md);
+    padding: var(--s-4);
+  }
+  .anatomy-card .num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--lime-600);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .anatomy-card h4 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .anatomy-card p {
+    font-size: 12px;
+    color: var(--ink-500);
+    line-height: 1.5;
+  }
+
+  /* ── Footer ──────────────────────────────────────────────── */
+  footer {
+    margin-top: var(--s-16);
+    padding-top: var(--s-8);
+    border-top: 1px solid var(--cream-300);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+  }
+
+  /* ── Hero strip showcase ─────────────────────────────────── */
+  .strip {
+    background: var(--ink-900);
+    color: #fff;
+    border-radius: var(--r-xl);
+    padding: var(--s-10);
+    margin-bottom: var(--s-12);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-8);
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .strip h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .strip .price {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 120px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--lime-400);
+  }
+  .strip .price-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-300);
+  }
+
+  /* Confetti dots */
+  .confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .confetti span {
+    position: absolute;
+    width: 8px; height: 8px;
+    transform: rotate(45deg);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <div class="hero">
+    <div>
+      <div class="meta">DESIGN SYSTEM · v1.0 · WARM THEME</div>
+      <h1>GIVFT<br>DESIGN <span class="accent">SYSTEM</span></h1>
+    </div>
+    <p>A warm, gift-forward design language. Cream surfaces, charcoal ink, and a signature lime accent. Built for Figma & Claude Design.</p>
+  </div>
+
+  <!-- ─────────────── BRAND STRIP ─────────────── -->
+  <div class="strip">
+    <div class="confetti">
+      <span style="top:12%;left:18%;background:var(--confetti-pink)"></span>
+      <span style="top:30%;left:42%;background:var(--confetti-yellow)"></span>
+      <span style="top:60%;left:28%;background:var(--confetti-cyan)"></span>
+      <span style="top:78%;left:8%;background:var(--confetti-violet)"></span>
+      <span style="top:20%;left:88%;background:var(--confetti-orange)"></span>
+      <span style="top:70%;left:92%;background:var(--lime-400)"></span>
+      <span style="top:48%;left:60%;background:var(--confetti-magenta)"></span>
+    </div>
+    <div>
+      <div class="label" style="color:var(--ink-300);margin-bottom:var(--s-3)">FROM SARAH</div>
+      <h2>Happy birthday<br>mate!</h2>
+      <p style="margin-top:var(--s-4);color:var(--ink-300);font-size:15px;max-width:420px">Hope you have an amazing day. The brand voice is warm, generous, occasion-driven — never transactional.</p>
+    </div>
+    <div style="text-align:center">
+      <div class="price-meta">CASH GIFT</div>
+      <div class="price">$100</div>
+      <button class="btn btn-primary" style="margin-top:var(--s-4)">TAP TO OPEN</button>
+    </div>
+  </div>
+
+  <!-- ─────────────── COLOR ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Color Tokens</h2>
+      <span class="num">01 / FOUNDATIONS</span>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">SURFACE — CREAM</div>
+    <div class="color-grid" style="margin-bottom:var(--s-6)">
+      <div class="swatch"><div class="chip" style="background:#FBF8F1"><span class="label">PAGE</span></div><div class="meta"><div class="name">Cream 50</div><div class="hex">#FBF8F1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#F5F0E4"><span class="label">CARD</span></div><div class="meta"><div class="name">Cream 100</div><div class="hex">#F5F0E4</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#EDE5D2"><span class="label">MUTED</span></div><div class="meta"><div class="name">Cream 200</div><div class="hex">#EDE5D2</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#DCD2BC"><span class="label">BORDER</span></div><div class="meta"><div class="name">Cream 300</div><div class="hex">#DCD2BC</div></div></div>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">INK — CHARCOAL</div>
+    <div class="color-grid" style="margin-bottom:var(--s-6)">
+      <div class="swatch dark"><div class="chip" style="background:#0E0E0C"><span class="label">PRIMARY</span></div><div class="meta"><div class="name">Ink 900</div><div class="hex">#0E0E0C</div></div></div>
+      <div class="swatch dark"><div class="chip" style="background:#1A1A17"><span class="label">SURFACE</span></div><div class="meta"><div class="name">Ink 800</div><div class="hex">#1A1A17</div></div></div>
+      <div class="swatch dark"><div class="chip" style="background:#2B2B27"><span class="label">ELEVATED</span></div><div class="meta"><div class="name">Ink 700</div><div class="hex">#2B2B27</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#5C5A52"><span class="label" style="color:#fff;background:rgba(0,0,0,0.5)">SECONDARY</span></div><div class="meta"><div class="name">Ink 500</div><div class="hex">#5C5A52</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8A8780"><span class="label" style="color:#fff;background:rgba(0,0,0,0.5)">TERTIARY</span></div><div class="meta"><div class="name">Ink 400</div><div class="hex">#8A8780</div></div></div>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">ACCENT — LIME</div>
+    <div class="color-grid" style="margin-bottom:var(--s-6)">
+      <div class="swatch"><div class="chip" style="background:#C8FF3D"><span class="label">PRIMARY CTA</span></div><div class="meta"><div class="name">Lime 400</div><div class="hex">#C8FF3D</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#B8F520"><span class="label">HOVER</span></div><div class="meta"><div class="name">Lime 500</div><div class="hex">#B8F520</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#A0DC10"><span class="label">PRESSED</span></div><div class="meta"><div class="name">Lime 600</div><div class="hex">#A0DC10</div></div></div>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">CONFETTI — ILLUSTRATIVE ACCENTS</div>
+    <div class="color-grid">
+      <div class="swatch"><div class="chip" style="background:#FF3D8B"><span class="label" style="color:#fff;background:rgba(0,0,0,0.4)">PINK</span></div><div class="meta"><div class="name">Confetti Pink</div><div class="hex">#FF3D8B</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FF7A1A"><span class="label" style="color:#fff;background:rgba(0,0,0,0.4)">ORANGE</span></div><div class="meta"><div class="name">Confetti Orange</div><div class="hex">#FF7A1A</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFD93D"><span class="label">YELLOW</span></div><div class="meta"><div class="name">Confetti Yellow</div><div class="hex">#FFD93D</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#3DDDFF"><span class="label">CYAN</span></div><div class="meta"><div class="name">Confetti Cyan</div><div class="hex">#3DDDFF</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8B3DFF"><span class="label" style="color:#fff;background:rgba(0,0,0,0.4)">VIOLET</span></div><div class="meta"><div class="name">Confetti Violet</div><div class="hex">#8B3DFF</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E63DFF"><span class="label" style="color:#fff;background:rgba(0,0,0,0.4)">MAGENTA</span></div><div class="meta"><div class="name">Confetti Magenta</div><div class="hex">#E63DFF</div></div></div>
+    </div>
+  </section>
+
+  <!-- ─────────────── TYPOGRAPHY ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Typography</h2>
+      <span class="num">02 / FOUNDATIONS</span>
+    </div>
+
+    <div class="type-stack">
+      <div class="type-row">
+        <div class="meta"><strong>Display XL</strong>Archivo · 900 · 88/0.9<br>tracking -0.04em<br>UPPERCASE</div>
+        <div class="display-xl">PETAR</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Display LG</strong>Archivo · 800 · 56/0.95<br>tracking -0.03em<br>UPPERCASE</div>
+        <div class="display-lg">YOUR LEDGER</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Display MD</strong>Archivo · 800 · 32/1.05<br>tracking -0.02em<br>UPPERCASE</div>
+        <div class="display-md">WHO ARE YOU SENDING TO?</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Heading 1</strong>Archivo · 700 · 22<br>tracking -0.01em<br>Title case</div>
+        <div class="h-1">Make someone's day</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Body Large</strong>Inter · 400 · 17/1.5<br>For lead paragraphs</div>
+        <div class="body-lg">Thoughtful gifting made simple. Every gift remembered, every relationship celebrated.</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Body</strong>Inter · 400 · 15/1.55<br>Default reading text</div>
+        <div class="body-md">A warm, occasion-driven design language built around the joy of giving — and the moments worth marking.</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Body Small</strong>Inter · 400 · 13/1.5<br>Captions, secondary copy</div>
+        <div class="body-sm">12 gifts exchanged · Last: Wedding gift · 1w ago</div>
+      </div>
+      <div class="type-row">
+        <div class="meta"><strong>Label / Eyebrow</strong>JetBrains Mono · 11<br>tracking 0.1em<br>UPPERCASE</div>
+        <div class="label">01. HOME · UPCOMING REMINDERS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── COMPONENTS ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Components</h2>
+      <span class="num">03 / SYSTEM</span>
+    </div>
+
+    <div class="comp-grid">
+
+      <!-- Buttons -->
+      <div class="comp-card">
+        <h3>Buttons — Primary CTA</h3>
+        <div class="demo">
+          <button class="btn btn-primary btn-icon-r">NEXT</button>
+          <button class="btn btn-primary">CASH GIFT</button>
+          <button class="btn btn-dark">EXPLORE CAUSES</button>
+          <button class="btn btn-ghost btn-icon-r">VIEW ALL</button>
+        </div>
+        <div style="margin-top:var(--s-4)">
+          <button class="btn btn-primary btn-block btn-icon-r">MAKE SOMEONE'S DAY</button>
+        </div>
+      </div>
+
+      <!-- Pills -->
+      <div class="comp-card">
+        <h3>Pills & Filter Chips</h3>
+        <div class="demo">
+          <span class="pill active">All</span>
+          <span class="pill">Birthday</span>
+          <span class="pill">Thank You</span>
+          <span class="pill">Love</span>
+          <span class="pill">Just Because</span>
+          <span class="pill">Congrats</span>
+        </div>
+        <div class="demo" style="margin-top:var(--s-3)">
+          <span class="pill lime">Light</span>
+          <span class="pill active">Warm</span>
+          <span class="pill">Charcoal</span>
+        </div>
+      </div>
+
+      <!-- Search field -->
+      <div class="comp-card">
+        <h3>Input — Search Field</h3>
+        <div class="field">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search contacts</span>
+        </div>
+        <div class="field" style="margin-top:var(--s-3)">
+          <span style="font-family:var(--mono)">@</span>
+          <span>Enter @username</span>
+        </div>
+      </div>
+
+      <!-- Dark CTA list -->
+      <div class="comp-card dark">
+        <h3>List — Action Rows (Dark)</h3>
+        <div style="display:grid;gap:var(--s-3)">
+          <div style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--ink-700);border-radius:var(--r-md);font-size:14px">Transfer to bank <span>›</span></div>
+          <div style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--ink-700);border-radius:var(--r-md);font-size:14px">Spend with GIVFT Card <span>›</span></div>
+          <div style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--ink-700);border-radius:var(--r-md);font-size:14px">Donate to charity <span>›</span></div>
+        </div>
+      </div>
+
+      <!-- Avatars -->
+      <div class="comp-card">
+        <h3>Avatars</h3>
+        <div class="demo">
+          <div class="avatar">P</div>
+          <div class="avatar" style="background:linear-gradient(135deg,#FF3D8B,#FF7A1A);color:#fff">S</div>
+          <div class="avatar" style="background:linear-gradient(135deg,#3DDDFF,#8B3DFF);color:#fff">J</div>
+          <div class="avatar" style="background:var(--ink-900);color:var(--lime-400)">L</div>
+          <div class="avatar-stack" style="margin-left:var(--s-4)">
+            <div class="avatar" style="background:#FFD93D">A</div>
+            <div class="avatar" style="background:#FF3D8B;color:#fff">B</div>
+            <div class="avatar" style="background:#3DDDFF">C</div>
+            <div class="avatar" style="background:var(--ink-900);color:#fff;font-size:11px">+12</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ledger row -->
+      <div class="comp-card">
+        <h3>Ledger Row</h3>
+        <div class="list-row">
+          <div class="avatar" style="background:linear-gradient(135deg,#FF3D8B,#FF7A1A);color:#fff">M</div>
+          <div><div class="name">Mum</div><div class="sub">12 gifts exchanged · 2d ago</div></div>
+          <div class="amount">$150</div>
+        </div>
+        <div class="list-row">
+          <div class="avatar" style="background:linear-gradient(135deg,#3DDDFF,#8B3DFF);color:#fff">S</div>
+          <div><div class="name">Sarah</div><div class="sub">Wedding gift · 1w ago</div></div>
+          <div class="amount">$250</div>
+        </div>
+        <div class="list-row">
+          <div class="avatar" style="background:#FFD93D">J</div>
+          <div><div class="name">James</div><div class="sub">Housewarming · 2w ago</div></div>
+          <div class="amount">$100</div>
+        </div>
+      </div>
+
+      <!-- Wallet card -->
+      <div class="comp-card dark" style="grid-column:span 2">
+        <h3>Wallet — Hero Numeric Display</h3>
+        <div style="display:grid;grid-template-columns:1fr auto;align-items:end;gap:var(--s-6);margin-top:var(--s-3)">
+          <div>
+            <div class="label" style="color:var(--ink-300);margin-bottom:var(--s-2)">AVAILABLE BALANCE</div>
+            <div style="font-family:var(--display);font-weight:900;font-size:88px;line-height:0.9;letter-spacing:-0.04em">$620.00</div>
+            <div style="display:flex;gap:var(--s-6);margin-top:var(--s-4)">
+              <div>
+                <div class="label" style="color:var(--ink-300)">PENDING</div>
+                <div style="font-family:var(--display);font-weight:700;font-size:20px;margin-top:4px">$120.00</div>
+              </div>
+              <div>
+                <div class="label" style="color:var(--ink-300)">RECEIVED</div>
+                <div style="font-family:var(--display);font-weight:700;font-size:20px;margin-top:4px">$2,430.00</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="border-radius:50%;width:64px;height:64px;font-size:22px;padding:0">→</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────────── LIQUID GLASS TAB BAR ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Tab Bar — Liquid Glass</h2>
+      <span class="num">04 / iOS 26 PATTERN</span>
+    </div>
+
+    <p class="body-md" style="max-width:680px;color:var(--ink-500);margin-bottom:var(--s-8)">
+      A capsule-shaped, translucent navigation bar that floats above content. The material refracts the wallpaper beneath it, picks up a specular highlight along the top edge, and lets the lime accent puck slide between tabs as the active state. It works on both warm and cream wallpapers — the glass adapts.
+    </p>
+
+    <div class="glass-row">
+
+      <!-- Warm / dark stage -->
+      <div>
+        <div class="glass-stage warm-bg">
+          <div class="status">
+            <span>9:41</span>
+            <span style="display:flex;gap:6px;align-items:center">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M0 9h2v2H0zm4-2h2v4H4zm4-3h2v7H8zm4-3h2v10h-2z"/></svg>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 4 Q7 -1 13 4 M3 6 Q7 2 11 6 M5 8 Q7 6 9 8"/></svg>
+              <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="18" height="9" rx="2"/><rect x="2" y="2" width="14" height="6" rx="0.5" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <div class="page-peek">
+            <div class="eyebrow">04 · LEDGER</div>
+            <h3>Your<br>Ledger</h3>
+            <div class="pill-tags">
+              <span>People</span><span>Occasions</span><span>2024</span>
+            </div>
+          </div>
+
+          <!-- The glass tab bar -->
+          <nav class="liquid-tabs">
+            <div class="tab active" title="Home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab" title="Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+              <span>Send</span>
+            </div>
+            <div class="tab float" title="Gift">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8s-2-5-5-5a3 3 0 0 0 0 6h5M12 8s2-5 5-5a3 3 0 0 1 0 6h-5"/></svg>
+              <span style="font-size:8.5px">Gift</span>
+            </div>
+            <div class="tab" title="Ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12a2 2 0 0 0-2-2H4z"/><path d="M8 8h8M8 12h6"/></svg>
+              <span>Ledger</span>
+            </div>
+            <div class="tab" title="Profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <span>You</span>
+            </div>
+          </nav>
+        </div>
+        <div class="caption">Warm wallpaper · Light glass · Lime active</div>
+      </div>
+
+      <!-- Cream / light stage -->
+      <div>
+        <div class="glass-stage cream-bg">
+          <div class="status">
+            <span>9:41</span>
+            <span style="display:flex;gap:6px;align-items:center">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M0 9h2v2H0zm4-2h2v4H4zm4-3h2v7H8zm4-3h2v10h-2z"/></svg>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 4 Q7 -1 13 4 M3 6 Q7 2 11 6 M5 8 Q7 6 9 8"/></svg>
+              <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="18" height="9" rx="2"/><rect x="2" y="2" width="14" height="6" rx="0.5" fill="currentColor"/><rect x="20" y="3" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <div class="page-peek">
+            <div class="eyebrow">06 · WISHLIST</div>
+            <h3>Sarah's<br>Wishes</h3>
+            <div class="pill-tags">
+              <span>Products</span><span>Experiences</span><span>Cash</span>
+            </div>
+          </div>
+
+          <nav class="liquid-tabs">
+            <div class="tab" title="Home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab" title="Send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+              <span>Send</span>
+            </div>
+            <div class="tab float" title="Gift">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8s-2-5-5-5a3 3 0 0 0 0 6h5M12 8s2-5 5-5a3 3 0 0 1 0 6h-5"/></svg>
+              <span style="font-size:8.5px">Gift</span>
+            </div>
+            <div class="tab active" title="Ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12a2 2 0 0 0-2-2H4z"/><path d="M8 8h8M8 12h6"/></svg>
+              <span>Ledger</span>
+            </div>
+            <div class="tab" title="Profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              <span>You</span>
+            </div>
+          </nav>
+        </div>
+        <div class="caption">Cream wallpaper · Dark glass · Lime active</div>
+      </div>
+
+    </div>
+
+    <!-- Anatomy -->
+    <div class="label" style="margin-top:var(--s-10);margin-bottom:var(--s-3)">ANATOMY OF THE GLASS</div>
+    <div class="anatomy">
+      <div class="anatomy-card">
+        <div class="num">01</div>
+        <h4>Translucent material</h4>
+        <p>14% white fill on dark wallpapers, 18% black on light. Backdrop-blur 28px, saturate 1.8 to make colors beneath bloom through.</p>
+      </div>
+      <div class="anatomy-card">
+        <div class="num">02</div>
+        <h4>Specular highlight</h4>
+        <p>A 50%-height linear gradient on the top edge fakes the bent-light meniscus. White at 35% fading to transparent — never solid.</p>
+      </div>
+      <div class="anatomy-card">
+        <div class="num">03</div>
+        <h4>Refractive edge</h4>
+        <p>A 0.5px hairline border at 35% white plus an inset top-edge highlight at 45% white. This is what reads as "glass" rather than "frosted plastic."</p>
+      </div>
+      <div class="anatomy-card">
+        <div class="num">04</div>
+        <h4>Active puck</h4>
+        <p>Solid lime fill, 56×56, fully rounded. Inset highlight on top, lime glow shadow at 35%. Always sits inside the bar — never outside.</p>
+      </div>
+    </div>
+
+    <!-- Spec table -->
+    <div class="label" style="margin-top:var(--s-10);margin-bottom:var(--s-3)">SPEC SHEET</div>
+    <div class="ui-card" style="font-family:var(--mono);font-size:12px;line-height:1.9">
+      <div style="display:grid;grid-template-columns:200px 1fr;gap:var(--s-3)">
+        <strong>Bar height</strong><span>72pt total · 56pt content + 8pt padding × 2</span>
+        <strong>Bar radius</strong><span>999pt (full pill)</span>
+        <strong>Bar position</strong><span>bottom: 28pt · centered horizontally · floats above content</span>
+        <strong>Bar fill (dark bg)</strong><span>rgba(255,255,255,0.14)</span>
+        <strong>Bar fill (light bg)</strong><span>rgba(14,14,12,0.18)</span>
+        <strong>Backdrop filter</strong><span>blur(28px) saturate(1.8)</span>
+        <strong>Edge hairline</strong><span>0.5pt rgba(255,255,255,0.35)</span>
+        <strong>Top inset highlight</strong><span>inset 0 1pt 0 rgba(255,255,255,0.45)</span>
+        <strong>Drop shadow</strong><span>0 8pt 24pt rgba(14,14,12,0.20), 0 16pt 40pt rgba(14,14,12,0.15)</span>
+        <strong>Tab size</strong><span>56 × 56pt</span>
+        <strong>Tab gap</strong><span>4pt</span>
+        <strong>Icon size</strong><span>22pt · stroke 1.8 (inactive) · 2.2 (active)</span>
+        <strong>Label</strong><span>Inter 600 · 9.5pt · sentence case</span>
+        <strong>Active fill</strong><span>--lime-400 · #C8FF3D</span>
+        <strong>Active glow</strong><span>0 4pt 12pt rgba(200,255,61,0.35)</span>
+        <strong>Float tab</strong><span>64 × 64pt · margin -16pt vertical · ink-900 fill, lime icon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── SPACING & RADIUS ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Spacing & Radius</h2>
+      <span class="num">05 / SYSTEM</span>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">SPACING SCALE — 4PT BASE, 8PT GRID</div>
+    <div class="spec-grid" style="margin-bottom:var(--s-6)">
+      <div class="spec-tile"><div class="box" style="width:4px;height:4px"></div><div class="label">XS</div><div class="val">4 / s-1</div></div>
+      <div class="spec-tile"><div class="box" style="width:8px;height:8px"></div><div class="label">SM</div><div class="val">8 / s-2</div></div>
+      <div class="spec-tile"><div class="box" style="width:16px;height:16px"></div><div class="label">MD</div><div class="val">16 / s-4</div></div>
+      <div class="spec-tile"><div class="box" style="width:24px;height:24px"></div><div class="label">LG</div><div class="val">24 / s-6</div></div>
+      <div class="spec-tile"><div class="box" style="width:32px;height:32px"></div><div class="label">XL</div><div class="val">32 / s-8</div></div>
+      <div class="spec-tile"><div class="box" style="width:48px;height:48px"></div><div class="label">2XL</div><div class="val">48 / s-12</div></div>
+      <div class="spec-tile"><div class="box" style="width:64px;height:64px"></div><div class="label">3XL</div><div class="val">64 / s-16</div></div>
+      <div class="spec-tile"><div class="box" style="width:80px;height:80px"></div><div class="label">4XL</div><div class="val">80 / s-20</div></div>
+    </div>
+
+    <div class="label" style="margin-bottom:var(--s-3)">RADIUS</div>
+    <div class="spec-grid">
+      <div class="spec-tile"><div class="box" style="width:64px;height:64px;border-radius:8px;background:var(--ink-900)"></div><div class="label">SMALL</div><div class="val">8 / r-sm</div></div>
+      <div class="spec-tile"><div class="box" style="width:64px;height:64px;border-radius:14px;background:var(--ink-900)"></div><div class="label">MEDIUM</div><div class="val">14 / r-md</div></div>
+      <div class="spec-tile"><div class="box" style="width:64px;height:64px;border-radius:20px;background:var(--ink-900)"></div><div class="label">LARGE</div><div class="val">20 / r-lg</div></div>
+      <div class="spec-tile"><div class="box" style="width:64px;height:64px;border-radius:28px;background:var(--ink-900)"></div><div class="label">XL</div><div class="val">28 / r-xl</div></div>
+    </div>
+  </section>
+
+  <!-- ─────────────── PRINCIPLES ─────────────── -->
+  <section>
+    <div class="sec-head">
+      <h2>Design Principles</h2>
+      <span class="num">06 / VOICE</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5)">
+      <div class="ui-card">
+        <div class="label" style="color:var(--lime-600);margin-bottom:var(--s-3)">01</div>
+        <div class="h-1" style="margin-bottom:var(--s-3)">Warm, not corporate</div>
+        <div class="body-sm" style="color:var(--ink-500)">Cream surfaces over white. Charcoal over true black. Every choice leans toward human warmth, never sterile.</div>
+      </div>
+      <div class="ui-card">
+        <div class="label" style="color:var(--lime-600);margin-bottom:var(--s-3)">02</div>
+        <div class="h-1" style="margin-bottom:var(--s-3)">One bold accent</div>
+        <div class="body-sm" style="color:var(--ink-500)">Lime appears with intention — primary CTAs, key state, brand moments. It signals action; never decoration.</div>
+      </div>
+      <div class="ui-card">
+        <div class="label" style="color:var(--lime-600);margin-bottom:var(--s-3)">03</div>
+        <div class="h-1" style="margin-bottom:var(--s-3)">Display heavy, body light</div>
+        <div class="body-sm" style="color:var(--ink-500)">Names, balances, and occasions live in giant uppercase Archivo. Supporting copy is calm Inter at sentence case.</div>
+      </div>
+      <div class="ui-card">
+        <div class="label" style="color:var(--lime-600);margin-bottom:var(--s-3)">04</div>
+        <div class="h-1" style="margin-bottom:var(--s-3)">Pill-everything</div>
+        <div class="body-sm" style="color:var(--ink-500)">Buttons, chips, search fields, status tags — all share the rounded pill silhouette. It's the system's most repeated shape.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>GIVFT DESIGN SYSTEM</span>
+    <span>ONE GIFT · ENDLESS WAYS TO GIVE</span>
+  </footer>
+
+</div>
+</body>
+</html>
